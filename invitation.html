@@ -1,20 +1,19 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Arbaz Weds Zeba</title>
 
     <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body class="invitation-enter">
+
 <div class="page-transition-overlay"></div>
+
 <div class="details-page">
 
     <div class="invitation-card">
@@ -33,9 +32,9 @@
             IN THE NAME OF ALLAH
         </p>
 
-        <h2 class="page-heading">
+        <h1 class="page-heading">
             WEDDING CELEBRATION
-        </h2>
+        </h1>
 
         <p class="message">
             With the blessings of Allah,<br>
@@ -49,56 +48,88 @@
         </div>
 
         <!-- Groom -->
-        <p class="groom">
-            GROOM
+        <p class="groom">GROOM</p>
+
+        <p class="person-name">Arbaz</p>
+
+        <p class="parent-details">
+            S/O Janab Habibkhan Abakhan Inamdar
         </p>
 
-        <h1 class="person-name">
-            Arbaz
-        </h1>
-
-        <div class="weds">
-            WEDS
-        </div>
+        <div class="weds">WEDS</div>
 
         <!-- Bride -->
-        <p class="bride">
-            BRIDE
-        </p>
+        <p class="bride">BRIDE</p>
 
-        <h1 class="person-name">
-            Zeba
-        </h1>
+        <p class="person-name">Zeba</p>
+
+        <p class="parent-details">
+            D/O Janab Ameeruddin Abdul Rehman Kazi
+        </p>
 
         <div class="divider">
             <span>❖</span>
         </div>
-<!-- Date Scratch Reveal -->
 
-<p class="date-heading">
-    SAVE THE DATE
-</p>
+        <!-- Additional Family Members -->
+        <div class="family-details">
 
-<div class="date-scratch-wrapper" id="dateScratchWrapper">
+            <p class="bride">BRIDE</p>
 
-    <div class="date-box">
+            <p class="person-name">Anjum</p>
 
-        <span class="date-number">10</span>
+            <p class="parent-details">
+                D/O Janab Habibkhan Abakhan Inamdar
+            </p>
 
-        <div class="date-info">
-            <h3>JANUARY</h3>
-            <p>2026</p>
+            <div class="divider">
+                <span>✧</span>
+            </div>
+
+            <div class="weds">WEDS</div>
+
+            <p class="groom">GROOM</p>
+
+            <p class="person-name">Nasir</p>
+
+            <p class="parent-details">
+                S/O J. Sahkeel S. Patel
+            </p>
+
         </div>
 
-    </div>
+        <div class="divider">
+            <span>✧</span>
+        </div>
 
-    <canvas id="dateScratchCanvas"></canvas>
+        <!-- Date Scratch Reveal -->
+        <p class="date-heading">
+            SAVE THE DATE
+        </p>
 
-</div>
+        <div class="date-scratch-wrapper" id="dateScratchWrapper">
 
-<p class="day">
-    SUNDAY
-</p>
+            <div class="hidden-date-details">
+                <div class="date-box">
+                    <span class="date-number">10</span>
+
+                    <div class="date-info">
+                        <h3>JANUARY</h3>
+                        <p>2027</p>
+                    </div>
+                </div>
+
+                <p class="day">SUNDAY</p>
+
+                <div class="islamic-date">
+                    <p>1st Shaban 1448 Hijari</p>
+                    <p>AT 11:45 AM</p>
+                </div>
+            </div>
+
+            <canvas id="dateScratchCanvas"></canvas>
+
+        </div>
 
         <!-- Dua -->
         <p class="dua">
@@ -114,7 +145,7 @@
 
         <!-- Back Button -->
         <a href="index.html" class="back-button">
-             BACK TO COVER
+            BACK TO COVER
         </a>
 
         <div class="bottom-ornament">
@@ -139,12 +170,13 @@ function setupScratchCard() {
     const rect = wrapper.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
 
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
 
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.scale(dpr, dpr);
 
-    // Golden scratch surface
     const gradient = ctx.createLinearGradient(
         0, 0, rect.width, rect.height
     );
@@ -157,19 +189,17 @@ function setupScratchCard() {
     ctx.fillStyle = gradient;
     ctx.fillRect(0, 0, rect.width, rect.height);
 
-    // Decorative border
     ctx.strokeStyle = "#fff0bd";
     ctx.lineWidth = 2;
     ctx.strokeRect(8, 8, rect.width - 16, rect.height - 16);
 
-    // Scratch instruction
     ctx.fillStyle = "#4c3517";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
     ctx.font = "bold 14px Georgia";
     ctx.fillText(
-        " SCRATCH TO REVEAL ",
+        "SCRATCH TO REVEAL",
         rect.width / 2,
         rect.height / 2 - 8
     );
@@ -187,7 +217,9 @@ function startWeddingCelebration() {
 
     const dateBox = document.querySelector(".date-box");
 
-    dateBox.classList.add("celebration-glow");
+    if (dateBox) {
+        dateBox.classList.add("celebration-glow");
+    }
 
     const symbols = ["✦", "✧", "★", "❖"];
 
@@ -239,7 +271,6 @@ function scratch(e) {
 
     ctx.globalCompositeOperation = "destination-out";
 
-    // Natural scratch brush
     ctx.beginPath();
     ctx.arc(x, y, 23, 0, Math.PI * 2);
     ctx.fill();
@@ -253,6 +284,8 @@ function checkScratchProgress() {
     const width = canvas.width;
     const height = canvas.height;
 
+    if (!width || !height) return;
+
     const pixels = ctx.getImageData(
         0, 0, width, height
     ).data;
@@ -260,7 +293,6 @@ function checkScratchProgress() {
     let transparent = 0;
     let total = 0;
 
-    // Check a sample of pixels
     for (let i = 3; i < pixels.length; i += 160) {
 
         total++;
@@ -273,19 +305,19 @@ function checkScratchProgress() {
 
     const progress = transparent / total;
 
-    // Reveal after 40% scratching
-   if (progress > 0.40) {
+    if (progress > 0.40) {
 
-    isRevealed = true;
+        isRevealed = true;
 
-    canvas.classList.add("scratch-complete");
+        wrapper.classList.add("revealed");
 
-    // Start wedding celebration
-    setTimeout(function() {
-        startWeddingCelebration();
-    }, 500);
+        canvas.classList.add("scratch-complete");
 
-}
+        setTimeout(function() {
+            startWeddingCelebration();
+        }, 500);
+
+    }
 
 }
 
