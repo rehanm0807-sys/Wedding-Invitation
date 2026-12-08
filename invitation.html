@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Arbaz Weds Zeba</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="invitation-enter">
+<div class="page-transition-overlay"></div>
+<div class="details-page">
+
+    <div class="invitation-card">
+
+        <!-- Top Ornament -->
+        <div class="top-ornament">
+            ✧ ❖ ✧
+        </div>
+
+        <!-- Bismillah -->
+        <p class="bismillah" lang="ar" dir="rtl">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
+
+        <p class="welcome">
+            IN THE NAME OF ALLAH
+        </p>
+
+        <h2 class="page-heading">
+            WEDDING CELEBRATION
+        </h2>
+
+        <p class="message">
+            With the blessings of Allah,<br>
+            we joyfully invite you to celebrate
+            the beginning of a beautiful journey
+            of love, faith and togetherness.
+        </p>
+
+        <div class="divider">
+            <span>✧</span>
+        </div>
+
+        <!-- Groom -->
+        <p class="groom">
+            GROOM
+        </p>
+
+        <h1 class="person-name">
+            Arbaz
+        </h1>
+
+        <div class="weds">
+            WEDS
+        </div>
+
+        <!-- Bride -->
+        <p class="bride">
+            BRIDE
+        </p>
+
+        <h1 class="person-name">
+            Zeba
+        </h1>
+
+        <div class="divider">
+            <span>❖</span>
+        </div>
+<!-- Date Scratch Reveal -->
+
+<p class="date-heading">
+    SAVE THE DATE
+</p>
+
+<div class="date-scratch-wrapper" id="dateScratchWrapper">
+
+    <div class="date-box">
+
+        <span class="date-number">10</span>
+
+        <div class="date-info">
+            <h3>JANUARY</h3>
+            <p>2026</p>
+        </div>
+
+    </div>
+
+    <canvas id="dateScratchCanvas"></canvas>
+
+</div>
+
+<p class="day">
+    SUNDAY
+</p>
+
+        <!-- Dua -->
+        <p class="dua">
+            May Allah bless this beautiful union
+            with endless love, happiness,
+            peace and barakah.
+        </p>
+
+        <p class="ending">
+            YOUR PRESENCE WILL MAKE<br>
+            OUR DAY MORE SPECIAL
+        </p>
+
+        <!-- Back Button -->
+        <a href="index.html" class="back-button">
+             BACK TO COVER
+        </a>
+
+        <div class="bottom-ornament">
+            ✧ ❖ ✧
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const canvas = document.getElementById("dateScratchCanvas");
+const wrapper = document.getElementById("dateScratchWrapper");
+const ctx = canvas.getContext("2d");
+
+let isScratching = false;
+let isRevealed = false;
+
+function setupScratchCard() {
+
+    const rect = wrapper.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    // Golden scratch surface
+    const gradient = ctx.createLinearGradient(
+        0, 0, rect.width, rect.height
+    );
+
+    gradient.addColorStop(0, "#f8e5a6");
+    gradient.addColorStop(0.35, "#d4af55");
+    gradient.addColorStop(0.7, "#f5d98b");
+    gradient.addColorStop(1, "#a87929");
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+
+    // Decorative border
+    ctx.strokeStyle = "#fff0bd";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(8, 8, rect.width - 16, rect.height - 16);
+
+    // Scratch instruction
+    ctx.fillStyle = "#4c3517";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    ctx.font = "bold 14px Georgia";
+    ctx.fillText(
+        " SCRATCH TO REVEAL ",
+        rect.width / 2,
+        rect.height / 2 - 8
+    );
+
+    ctx.font = "11px Georgia";
+    ctx.fillText(
+        "Discover Our Special Date",
+        rect.width / 2,
+        rect.height / 2 + 15
+    );
+
+}
+
+function startWeddingCelebration() {
+
+    const dateBox = document.querySelector(".date-box");
+
+    dateBox.classList.add("celebration-glow");
+
+    const symbols = ["✦", "✧", "★", "❖"];
+
+    for (let i = 0; i < 65; i++) {
+
+        const star = document.createElement("span");
+
+        star.className = "celebration-particle";
+
+        star.innerHTML =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        star.style.left = Math.random() * 100 + "vw";
+
+        star.style.fontSize =
+            (12 + Math.random() * 18) + "px";
+
+        star.style.setProperty(
+            "--duration",
+            (3 + Math.random() * 1.5) + "s"
+        );
+
+        star.style.setProperty(
+            "--sway",
+            (Math.random() * 160 - 80) + "px"
+        );
+
+        star.style.animationDelay =
+            (Math.random() * 1.2) + "s";
+
+        document.body.appendChild(star);
+
+        star.addEventListener("animationend", function() {
+            star.remove();
+        });
+
+    }
+
+}
+
+function scratch(e) {
+
+    if (!isScratching || isRevealed) return;
+
+    const rect = canvas.getBoundingClientRect();
+
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    ctx.globalCompositeOperation = "destination-out";
+
+    // Natural scratch brush
+    ctx.beginPath();
+    ctx.arc(x, y, 23, 0, Math.PI * 2);
+    ctx.fill();
+
+    checkScratchProgress();
+
+}
+
+function checkScratchProgress() {
+
+    const width = canvas.width;
+    const height = canvas.height;
+
+    const pixels = ctx.getImageData(
+        0, 0, width, height
+    ).data;
+
+    let transparent = 0;
+    let total = 0;
+
+    // Check a sample of pixels
+    for (let i = 3; i < pixels.length; i += 160) {
+
+        total++;
+
+        if (pixels[i] < 50) {
+            transparent++;
+        }
+
+    }
+
+    const progress = transparent / total;
+
+    // Reveal after 40% scratching
+   if (progress > 0.40) {
+
+    isRevealed = true;
+
+    canvas.classList.add("scratch-complete");
+
+    // Start wedding celebration
+    setTimeout(function() {
+        startWeddingCelebration();
+    }, 500);
+
+}
+
+}
+
+canvas.addEventListener("pointerdown", function(e) {
+
+    if (isRevealed) return;
+
+    isScratching = true;
+    canvas.setPointerCapture(e.pointerId);
+
+    scratch(e);
+
+});
+
+canvas.addEventListener("pointermove", scratch);
+
+canvas.addEventListener("pointerup", function() {
+    isScratching = false;
+});
+
+canvas.addEventListener("pointercancel", function() {
+    isScratching = false;
+});
+
+window.addEventListener("load", setupScratchCard);
+
+window.addEventListener("resize", function() {
+
+    if (!isRevealed) {
+        setupScratchCard();
+    }
+
+});
+
+</script>
+
+</body>
+</html>

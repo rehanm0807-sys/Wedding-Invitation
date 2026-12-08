@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wedding Invitation</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="gift-page">
+
+    <div class="double-door-container" id="giftContainer">
+
+        <!-- Inside View -->
+        <div class="door-inside">
+
+            <div class="inside-decoration">
+                <span>✧ ❖ ✧</span>
+                <h2>Arbaz <i>&</i> Zeba</h2>
+                <p>A Beautiful Journey Begins</p>
+                <span>✧ ❖ ✧</span>
+            </div>
+
+        </div>
+
+        <!-- Left Door -->
+        <div class="door-panel door-left">
+
+            <div class="door-gold-border"></div>
+
+            <div class="door-design">
+                <div class="door-ornament">✧</div>
+                <div class="door-line"></div>
+                <div class="door-pattern">❖</div>
+                <div class="door-line"></div>
+                <div class="door-ornament">✧</div>
+            </div>
+
+        </div>
+
+        <!-- Right Door -->
+        <div class="door-panel door-right">
+
+            <div class="door-gold-border"></div>
+
+            <div class="door-design">
+                <div class="door-ornament">✧</div>
+                <div class="door-line"></div>
+                <div class="door-pattern">❖</div>
+                <div class="door-line"></div>
+                <div class="door-ornament">✧</div>
+            </div>
+
+        </div>
+
+        <!-- Front Cover Text -->
+        <div class="cover-content" id="coverContent">
+
+            <span class="cover-small-text">
+                YOU ARE CORDIALLY INVITED
+            </span>
+
+            <h1>WEDDING</h1>
+
+            <span class="cover-and">&</span>
+
+            <h2>Celebration</h2>
+
+            <p class="cover-subtitle">
+                WITH LOVE & BLESSINGS
+            </p>
+
+        </div>
+
+        <!-- Falling Fabric Ribbon -->
+<div class="falling-ribbon" id="fallingRibbon">
+
+    <div class="ribbon-fabric ribbon-left"></div>
+
+    <button class="click-here-button" id="openButton">
+        CLICK HERE <span></span>
+    </button>
+
+    <div class="ribbon-fabric ribbon-right"></div>
+
+</div>
+
+    </div>
+
+    <p class="gift-message">
+        A SPECIAL INVITATION FOR YOU
+    </p>
+
+    <p class="bottom-message">
+        WITH LOVE & BLESSINGS
+    </p>
+
+</div>
+
+
+<!-- Smooth Page Transition -->
+<div class="page-transition-overlay"></div>
+
+
+<script>
+
+const container = document.getElementById("giftContainer");
+const button = document.getElementById("openButton");
+
+let isOpening = false;
+
+button.addEventListener("click", function () {
+
+    if (isOpening) return;
+
+    isOpening = true;
+
+    container.classList.add("gift-opening");
+
+    button.disabled = true;
+    button.innerHTML = "OPENING ✧";
+
+    // Wait until doors finish opening
+    setTimeout(function () {
+
+        // Start smooth fade transition
+        document.body.classList.add("page-leaving");
+
+        // Navigate after fade completes
+        setTimeout(function () {
+            window.location.href = "invitation.html";
+        }, 650);
+
+    }, 3500);
+
+});
+
+</script>
+
+</body>
+</html>
