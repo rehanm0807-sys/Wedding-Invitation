@@ -1379,3 +1379,100 @@ body.invitation-enter .page-transition-overlay {
         font-size: 11px;
     }
 }
+
+
+/* Wedding Venue Section */
+
+.venue-section {
+    text-align: center;
+    margin: 30px auto;
+    padding: 22px 15px;
+    max-width: 400px;
+    border: 1px solid #d4af55;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.venue-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.venue-section h3 {
+    color: #d4af55;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.venue-name {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.venue-address {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.venue-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: linear-gradient(135deg, #d4af55, #f5d98b);
+    color: #222;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+
+/* Lunch & Compliments Section */
+
+.compliments-section {
+    text-align: center;
+    margin: 30px auto;
+    padding: 15px 10px;
+}
+
+.lunch-note {
+    color: #d4af55;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    letter-spacing: 2px;
+    margin: 20px 0;
+}
+
+.compliments-heading {
+    color: #d4af55;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.family-names {
+    color: #f5e6bd;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.custom-sentence {
+    color: #f5e6bd;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 20px 10px;
+}
+
+.custom-name {
+    color: #d4af55;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
